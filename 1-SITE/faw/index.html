@@ -236,6 +236,7 @@ a.card-art{display:block}
 .special{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .sp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .sp-tile{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden;cursor:pointer;font:inherit;color:var(--text);transition:border-color .25s,transform .25s,box-shadow .25s}
+.sp-tile{text-decoration:none;color:inherit}
 .sp-tile:hover{border-color:var(--border-hover);transform:translateY(-3px);box-shadow:var(--shadow-2)}
 .sp-tile:active{transform:translateY(-1px)}
 .sp-tile img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--surface-alt)}
@@ -244,6 +245,8 @@ a.card-art{display:block}
 
 /* Featured JH6 */
 .feature{padding-top:0}
+#featured{padding-top:64px}
+@media (max-width:620px){#featured{padding-top:36px}}
 .feature-img{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);background:var(--surface-dark)}
 .feature-img img{width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .feature-img:hover img{transform:scale(1.02)}
@@ -252,6 +255,27 @@ a.card-art{display:block}
 .feature-bar p{color:var(--text-secondary);margin-top:6px}
 .feature-actions{display:flex;flex-wrap:wrap;gap:12px}
 
+/* Service video (featured block) */
+.feature-img video{display:block;width:100%;height:auto;aspect-ratio:832/374;background:#000}
+.svc-points{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0 0;padding:0;list-style:none}
+.svc-points li{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px 22px 26px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
+.svc-points li::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.svc-points li:hover{border-color:var(--border-hover);transform:translateY(-3px);box-shadow:var(--shadow-2)}
+.svc-points li:hover::before{transform:scaleX(1)}
+.svc-points .ico{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius);background:var(--surface-dark);color:var(--on-dark);margin-bottom:6px}
+.svc-points .ico svg{width:24px;height:24px}
+.svc-points .num{position:absolute;right:18px;top:16px;font:600 38px/1 var(--font-display);color:var(--border);letter-spacing:.02em}
+.svc-points h4{font:600 19px/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.01em}
+.svc-points p{color:var(--text-secondary);font-size:14.5px;line-height:1.5}
+.svc-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;margin-top:16px;padding:26px 30px;border-radius:var(--radius);background:var(--surface-dark);color:var(--on-dark);position:relative;overflow:hidden;isolation:isolate}
+.svc-cta::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(520px 220px at 100% 120%,rgba(var(--accent-bright-rgb),.28),transparent 70%)}
+.svc-cta b{display:block;font:600 clamp(20px,2.2vw,26px)/1.15 var(--font-display);text-transform:uppercase;letter-spacing:.01em}
+.svc-cta span.sub{display:block;margin-top:6px;color:var(--on-dark-secondary);font-size:15px}
+.svc-cta .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.svc-cta .tel{color:var(--on-dark);text-decoration:none;font:600 20px/1 var(--font-display);letter-spacing:.02em;white-space:nowrap}
+.svc-cta .tel:hover{color:var(--accent-bright)}
+@media (max-width:1080px){.svc-points{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.svc-points{grid-template-columns:1fr}.svc-cta{padding:22px 20px}}
 /* Services */
 .services{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:var(--radius)}
@@ -637,17 +661,23 @@ a.card-art{display:block}
 
   <section class="feature" id="featured">
     <div class="wrap rv">
-      <figure class="feature-img"><img src="img/jh6.jpg" width="1600" height="900" loading="lazy" data-i18n-alt="alt4" alt="Самосвал FAW JH6 420 л.с."></figure>
+      <figure class="feature-img"><video id="svcVideo" src="video/service.mp4" poster="img/service-poster.jpg" muted loop playsinline controls preload="metadata"></video></figure>
       <div class="feature-bar">
         <div>
-          <span class="tag">FAW JH6 · 6x4</span>
-          <h3 data-i18n="feat_title">Самосвал JH6, 420 л.с.</h3>
-          <p data-i18n="feat_sub">Для стройки, карьеров и дорожных работ.</p>
+          <span class="tag" data-i18n="s3_t">Сервис</span>
+          <h3 data-i18n="svcv_t">Мы делаем сервис здесь</h3>
+          <p data-i18n="svcv_d">Обслуживаем и ремонтируем грузовики FAW.</p>
         </div>
-        <div class="feature-actions">
-          <a class="btn btn-outline" href="#model-jh6" data-i18n="details">Подробнее</a>
-          <button class="btn btn-primary magnet" type="button" data-model="JH6" data-i18n="card_btn">Узнать цену</button>
-        </div>
+      </div>
+      <ul class="svc-points">
+        <li><span class="num">01</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5L3.5 17.2a1.8 1.8 0 0 0 2.5 2.5l5.7-5.7a4 4 0 0 0 5-5.3l-2.4 2.4-2.4-.6-.6-2.4z"/></svg></span><h4 data-i18n="svp1">x</h4><p data-i18n="svp1d">x</p></li>
+        <li><span class="num">02</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M6 11l3-3 2 2 4-4"/></svg></span><h4 data-i18n="svp2">x</h4><p data-i18n="svp2d">x</p></li>
+        <li><span class="num">03</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4L5.3 5.3"/></svg></span><h4 data-i18n="svp3">x</h4><p data-i18n="svp3d">x</p></li>
+        <li><span class="num">04</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h4 data-i18n="svp4">x</h4><p data-i18n="svp4d">x</p></li>
+      </ul>
+      <div class="svc-cta">
+        <div><b data-i18n="svcc_t">Нужен сервис для вашего FAW?</b><span class="sub" data-i18n="svcc_d">Позвоните или оставьте заявку, мы подберём удобное время.</span></div>
+        <div class="acts"><a class="tel" id="svcPhone" href="#contact"></a><a class="btn btn-primary magnet" href="#contact" data-i18n="svcv_btn">Записаться на сервис</a></div>
       </div>
     </div>
   </section>
@@ -735,7 +765,7 @@ a.card-art{display:block}
 <script>
 /* ===== Edit contact details here ===== */
 const CONFIG = {
-  phones: ["+993 63 91-92-66", "+993 65 01-47-39", "+993 65 06-79-63"],
+  phones: ["+993 61 20-10-50", "+993 61 88-93-60"],
   address: { tm: "Aşgabat ş., G. Kulyýew köçesi, «Nurly Gadam» binasy", ru: "г. Ашхабад, ул. Г. Кулыева, здание «Нурлы Гадам»", en: "Nurly Gadam building, G. Kulyyev street, Ashgabat" }
 };
 const telOf = p => p.replace(/[^\d+]/g, "");
@@ -810,6 +840,19 @@ const T = {
   alt2:{ru:"Лёгкие грузовики FAW в Ашхабаде",tm:"Aşgabatda FAW ýeňil ýük awtoulaglary",en:"FAW light trucks in Ashgabat"},
   alt3:{ru:"70 лет FAW: от первого грузовика 1956 года до тягача 2026 года",tm:"FAW-yň 70 ýyly: 1956-njy ýylyň ilkinji ýük awtoulagyndan 2026-njy ýylyň çekijisine çenli",en:"70 years of FAW: from the first 1956 truck to a 2026 tractor unit"},
   alt4:{ru:"Самосвал FAW JH6 420 л.с. с прицепом на трассе в Туркменистане",tm:"Türkmenistanda ýolda tirkegli FAW JH6 420 a.g. öz-özünden düşüriji",en:"FAW JH6 420 hp dump truck with trailer on a Turkmenistan highway"},
+  svcv_t:{ru:"Мы делаем сервис здесь",tm:"Biz bu ýerde tehniki hyzmat edýäris",en:"We do service right here"},
+  svcv_d:{ru:"Обслуживаем и ремонтируем грузовики FAW: от планового ТО до диагностики и замены запчастей. Приезжайте, и наши специалисты быстро вернут технику на дорогу.",tm:"FAW ýük awtoulaglaryna tehniki hyzmat edýäris we abatlaýarys: meýilnama boýunça gözegçilikden diagnostika we ätiýaçlyk bölekleri çalyşmaga çenli. Geliň, hünärmenlerimiz tehnikaňyzy tiz wagtda ýene ýola çykarar.",en:"We maintain and repair FAW trucks, from scheduled service to diagnostics and parts replacement. Come in and our specialists will get your truck back on the road fast."},
+  svp1:{ru:"Плановое ТО",tm:"Meýilnama boýunça gözegçilik",en:"Scheduled maintenance"},
+  svp1d:{ru:"Замена масел, фильтров и расходников по регламенту FAW.",tm:"FAW tertibi boýunça ýag, süzgüç we sarp ediljek materiallary çalyşmak.",en:"Oil, filter and consumables changes to the FAW schedule."},
+  svp2:{ru:"Диагностика",tm:"Diagnostika",en:"Diagnostics"},
+  svp2d:{ru:"Компьютерная проверка двигателя, трансмиссии и тормозов.",tm:"Hereketlendirijiniň, transmissiýanyň we tormozlaryň kompýuter barlagy.",en:"Computer checks of the engine, transmission and brakes."},
+  svp3:{ru:"Ремонт и запчасти",tm:"Abatlaýyş we ätiýaçlyk bölekler",en:"Repair and parts"},
+  svp3d:{ru:"Ремонт любой сложности и оригинальные запчасти FAW.",tm:"Islendik çylşyrymlylykdaky abatlaýyş we asyl FAW ätiýaçlyk bölekleri.",en:"Repairs of any complexity and genuine FAW spare parts."},
+  svp4:{ru:"Опытные мастера",tm:"Tejribeli ussalar",en:"Experienced technicians"},
+  svp4d:{ru:"Быстрые сроки: техника скорее возвращается на дорогу.",tm:"Çalt möhletler: tehnika tiz ýola çykýar.",en:"Fast turnaround: your truck is back on the road sooner."},
+  svcc_t:{ru:"Нужен сервис для вашего FAW?",tm:"FAW-yňyz üçin hyzmat gerekmi?",en:"Need service for your FAW?"},
+  svcc_d:{ru:"Позвоните или оставьте заявку, мы подберём удобное время.",tm:"Jaň ediň ýa-da ýüz tutuň, size amatly wagty saýlarys.",en:"Call or leave a request and we will find a convenient time."},
+  svcv_btn:{ru:"Записаться на сервис",tm:"Hyzmata ýazylyň",en:"Book a service"},
   details:{ru:"Подробнее",tm:"Giňişleýin",en:"Details"},
   crumb_home:{ru:"Главная",tm:"Baş sahypa",en:"Home"},
   p_uses:{ru:"Применение",tm:"Ulanylyşy",en:"Applications"},
@@ -826,6 +869,7 @@ const T = {
   hp:{ru:"л.с.",tm:"a.g.",en:"hp"},
   t:{ru:"т",tm:"t",en:"t"},
   l:{ru:"л",tm:"l",en:"L"},
+  sp_about:{ru:"Специальная надстройка на шасси FAW под вашу задачу. Комплектацию, характеристики и стоимость уточняйте у менеджера.",tm:"FAW şassisinde siziň meselaňyz üçin ýörite üstlük. Toplumlaýyşy, häsiýetnamalaryny we bahasyny menejerden soraň.",en:"A special body on a FAW chassis built for your task. Ask a manager for configuration, specifications and price."},
   onreq:{ru:"по запросу",tm:"soralanda",en:"on request"}
 };
 
@@ -1027,12 +1071,13 @@ function renderCards(){
   applyFilter();
 }
 function renderSpecial(){
-  document.getElementById("specGrid").innerHTML = SPECIAL.map(([src, label]) =>
-    `<button class="sp-tile" type="button" data-special="${label[lang]}"><img src="${src}" width="640" height="480" loading="lazy" alt=""><span>${label[lang]}<small>${tr("card_btn")}</small></span></button>`).join("");
+  document.getElementById("specGrid").innerHTML = SPECIAL.map(([src, label], i) =>
+    `<a class="sp-tile" href="#special-${i}"><img src="${src}" width="640" height="480" loading="lazy" alt=""><span>${label[lang]}<small>${tr("details")}</small></span></a>`).join("");
 }
 function renderContacts(){
   const tels = CONFIG.phones.map(p => `<a href="tel:${telOf(p)}">${p}</a>`);
   document.getElementById("tbPhones").innerHTML = tels.join("");
+  const sp = document.getElementById("svcPhone"); sp.textContent = CONFIG.phones[0]; sp.href = "tel:" + telOf(CONFIG.phones[0]);
   document.getElementById("cPhones").innerHTML = CONFIG.phones.map(p => `<a class="link" href="tel:${telOf(p)}">${p}</a>`).join("");
   document.getElementById("tbAddr").textContent = CONFIG.address[lang];
   document.getElementById("cAddr").textContent = CONFIG.address[lang];
@@ -1081,8 +1126,40 @@ function renderProduct(m){
     </div>`;
   document.title = `FAW ${m.name} — Shanly Kerven`;
 }
+function renderSpecialProduct(i){
+  const [src, label] = SPECIAL[i];
+  const others = [1, 2, 3].map(k => SPECIAL[(i + k) % SPECIAL.length]).map((o, k) => [o, (i + k + 1) % SPECIAL.length]);
+  document.getElementById("productInner").innerHTML = `
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#top">${tr("crumb_home")}</a><span>/</span><a href="#special">${tr("special")}</a><span>/</span><span aria-current="page">${label[lang]}</span></nav>
+    <div class="p-grid">
+      <div><figure class="p-img"><img id="pMain" src="${src}" width="1100" height="825" alt="${label[lang]}"></figure></div>
+      <div class="p-info">
+        <span class="tag">${tr("special")}</span>
+        <h1>${label[lang]}</h1>
+        <p class="lead">${tr("sp_about")}</p>
+        <dl class="specs">${specRows([["sp_type", tr("special")], ["sp_specs", "{onreq}"]])}</dl>
+        <p class="p-note">${tr("models_sub")}</p>
+        <div class="p-actions">
+          <button class="btn btn-primary" type="button" data-special="${label[lang]}">${tr("card_btn")}</button>
+          <a class="btn btn-outline" href="tel:${telOf(CONFIG.phones[0])}">${tr("call")}: ${CONFIG.phones[0]}</a>
+        </div>
+      </div>
+    </div>
+    <div class="p-sec">
+      <h2>${tr("special")}</h2>
+      <div class="others">${others.map(([o, k]) => `<a class="mini" href="#special-${k}"><img src="${o[0]}" width="640" height="480" loading="lazy" alt=""><div><h3>${o[1][lang]}</h3></div></a>`).join("")}</div>
+    </div>`;
+  document.title = `${label[lang]} — Shanly Kerven`;
+}
 function route(){
   const hash = location.hash.slice(1), home = document.getElementById("home"), prod = document.getElementById("product");
+  const sm = /^special-(\d+)$/.exec(hash), si = sm ? +sm[1] : -1;
+  if (si >= 0 && si < SPECIAL.length) {
+    current = {special: si}; renderSpecialProduct(si);
+    home.hidden = true; prod.hidden = false;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    return;
+  }
   const m = hash.startsWith("model-") ? MODELS.find(x => "model-" + slugOf(x.name) === hash) : null;
   if (m) {
     current = m; renderProduct(m);
@@ -1109,7 +1186,7 @@ function setLang(l){
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   document.getElementById("formMsg").textContent = "";
   renderCards(); renderSpecial(); renderContacts(); renderSelect();
-  if (current) renderProduct(current);
+  if (current) { if (current.special !== undefined) renderSpecialProduct(current.special); else renderProduct(current); }
   try { localStorage.setItem("faw_lang", l); } catch(e){}
 }
 
@@ -1135,12 +1212,14 @@ document.addEventListener("click", e => {
   if (sp) {
     document.getElementById("fModel").value = "special";
     document.getElementById("fMsg").value = sp.dataset.special;
+    if (document.getElementById("home").hidden) { location.hash = "contact"; return; }
     document.getElementById("contact").scrollIntoView();
     setTimeout(() => document.getElementById("fName").focus({preventScroll:true}), 450);
     return;
   }
   const b = e.target.closest("[data-model]"); if (!b) return;
   document.getElementById("fModel").value = b.dataset.model;
+  if (document.getElementById("home").hidden) { location.hash = "contact"; return; }
   document.getElementById("contact").scrollIntoView();
   setTimeout(() => document.getElementById("fName").focus({preventScroll:true}), 450);
 });
@@ -1201,6 +1280,13 @@ nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classLi
   box.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive:true});
   box.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); start(); } x0 = null; });
   start();
+})();
+
+/* Service video: play while visible */
+(() => {
+  const v = document.getElementById("svcVideo");
+  if (!v || REDUCE || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), {threshold:.4}).observe(v);
 })();
 
 /* Scroll: progress bar, header state, banner parallax */
